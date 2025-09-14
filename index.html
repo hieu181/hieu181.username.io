@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Tỏ Tình Online 💖</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+    h1 { color: #d6336c; }
+    form {
+      margin-top: 20px;
+      background: white;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 2px solid #ff6b81;
+      border-radius: 8px;
+    }
+    button {
+      background: #ff6b81;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover { background: #d6336c; }
+    #result {
+      margin-top: 30px;
+      font-size: 1.2em;
+      padding: 20px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.7);
+    }
+    #shareLink {
+      margin-top: 15px;
+      background: #fff3cd;
+      padding: 10px;
+      border-radius: 8px;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <h1>💌 Gửi lời tỏ tình 💌</h1>
+
+  <form id="loveForm">
+    <input type="text" id="name" placeholder="Tên người bạn thích..." required>
+    <textarea id="message" placeholder="Lời tỏ tình của bạn..." required></textarea>
+    <button type="submit">Tạo link</button>
+  </form>
+
+  <div id="result"></div>
+  <div id="shareLink"></div>
+
+  <script>
+    const form = document.getElementById('loveForm');
+    const resultDiv = document.getElementById('result');
+    const linkDiv = document.getElementById('shareLink');
+
+    // Nếu URL có query -> hiển thị lời tỏ tình ngay
+    const params = new URLSearchParams(window.location.search);
+    if (params.has('name') && params.has('msg')) {
+      const name = decodeURIComponent(params.get('name'));
+      const message = decodeURIComponent(params.get('msg'));
+      form.style.display = "none";
+      resultDiv.innerHTML = `<strong>${name} ơi 💖</strong><br>${message}`;
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const message = document.getElementById('message').value;
+
+      const baseUrl = window.location.origin + window.location.pathname;
+      const shareUrl = `${baseUrl}?name=${encodeURIComponent(name)}&msg=${encodeURIComponent(message)}`;
+
+      resultDiv.innerHTML = `<strong>${name} ơi 💖</strong><br>${message}`;
+      linkDiv.innerHTML = `👉 Link chia sẻ: <br><a href="${shareUrl}" target="_blank">${shareUrl}</a>`;
+    });
+  </script>
+</body>
+</html>
